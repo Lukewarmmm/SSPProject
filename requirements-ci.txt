@@ -1,0 +1,7 @@
+# Light dependency set used by the GitHub Action: the tests replace Gemma with a
+# stand-in, so torch/transformers are not needed to run them.
+pypdf>=4.0
+PyYAML>=6.0
+pandas>=2.0
+pytest>=8.0
+pyinstaller>=6.0

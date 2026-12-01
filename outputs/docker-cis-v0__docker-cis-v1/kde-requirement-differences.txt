@@ -1,0 +1,2 @@
+docker,Ensure auditing is configured for Docker files and directories - docker.socket
+docker,Ensure auditing is configured for Docker files and directories - docker.sock

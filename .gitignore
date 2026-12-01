@@ -1,0 +1,15 @@
+.venv/
+comp5700-venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+*.spec
+dockerfiles/
+dockerfiles.zip
+dokcerfiles.zip
+.DS_Store
+dokcerfiles/
+dockerfiles.zip.download/
+research-project/
+outputs-full/

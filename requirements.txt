@@ -1,0 +1,9 @@
+pypdf>=4.0
+PyYAML>=6.0
+pandas>=2.0
+torch>=2.2
+transformers>=4.50
+accelerate>=0.30
+huggingface_hub>=0.25
+pytest>=8.0
+pyinstaller>=6.0

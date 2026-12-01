@@ -1,0 +1,39 @@
+name: tests
+
+# GitHub cannot observe a local `git pull`, so the test suite runs on every
+# event that produces the commits a user pulls (push, pull request, manual run).
+# `hooks/post-merge` additionally runs the same tests locally right after `git pull`.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+      - name: Run all test cases (Task-1, Task-2, Task-3)
+        run: python -m pytest -v tests | tee test-log.txt
+      - name: Upload test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: test-log.txt
+      - name: Build Linux binary with PyInstaller
+        run: |
+          pyinstaller --onefile --name secreq-linux --add-data "secreq/llm.py:secreq" main.py
+          ./dist/secreq-linux --help
+      - name: Upload Linux binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: secreq-linux
+          path: dist/secreq-linux

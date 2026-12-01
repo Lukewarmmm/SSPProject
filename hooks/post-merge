@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs automatically after `git pull` once enabled with:
+#   git config core.hooksPath hooks
+echo "[post-merge] running the test suite ..."
+python3 -m pytest -q tests

@@ -1,0 +1,7 @@
+Generative AI tools used: ChatGPT (OpenAI), Gemini (Google), Claude (Anthropic). The same prompts were given to each tool, in order, in one conversation per tool, on 2026-12-01.
+
+Prompt for Task 2.1 (threats, risk levels and threat actors):
+Now act as a security engineer building a threat model for VSCode extensions using STRIDE. Identify the threats to a developer who installs and runs VSCode extensions, covering the marketplace and supply chain, the extension host (extensions run with the user's privileges), workspace trust, webviews, access to files, terminals, secrets and tokens, network access, and automatic updates. Give 12 to 15 threats. Format each as one line: "T<number> | <threat> | <STRIDE category> | <asset at risk> | <attack scenario in one sentence> | <risk level: Low/Medium/High/Critical with a one-phrase reason> | <threat actor> | <mitigation>".
+
+Prompt for Task 2.2 (attacker profiles):
+For the threat model you just produced, profile each distinct threat actor. For every actor give: "A<number> | <actor> | <motivation> | <skill level> | <resources> | <access they start with> | <typical techniques> | <threat IDs they are behind>".

@@ -73,6 +73,7 @@ Each run writes to `outputs/<doc1>__<doc2>/`:
 | `tests/` | one test case per function (13 tests) |
 | `PROMPT.md` | the zero-shot, few-shot and chain-of-thought prompts |
 | `.github/workflows/tests.yml` | GitHub Action that runs all test cases |
+| `research-project/` | COMP 6700 research project: the eight deliverable text files, plus each tool's answers in `raw/` |
 
 ## Tests
 

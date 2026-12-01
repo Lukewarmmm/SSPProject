@@ -1,0 +1,10 @@
+Generative AI tools used: ChatGPT (OpenAI), Gemini (Google), Claude (Anthropic). The same prompts were given to each tool, in order, in one conversation per tool, on 2026-12-01.
+
+Prompt for Task 1.1 (defect categories):
+You are a software quality researcher studying Visual Studio Code (VSCode) extensions. List the categories of defects (bugs) that occur in VSCode extensions. Consider the extension lifecycle (activation, contribution points, commands), the extension host and API usage, language servers, webviews, configuration and settings, dependencies and packaging, performance, compatibility across VSCode versions and operating systems, and security. Give 12 to 15 categories. Format each as one line: "DC<number> | <category name> | <one-sentence definition> | <one concrete example>".
+
+Prompt for Task 1.2 (defect consequences):
+For the defect categories you just listed, identify the consequences that these defects have for users, developers and the VSCode editor itself (for example crashes, data loss, degraded performance, security exposure). Give 8 to 12 distinct consequences. Format each as one line: "CQ<number> | <consequence name> | <one-sentence description> | <who is affected>".
+
+Prompt for Task 1.3 (mapping):
+Create a mapping between every defect category (DC) and the consequences (CQ) it can lead to. Output a table with the columns: Defect category ID | Defect category | Consequence IDs | Consequences | One-sentence justification. Every defect category must map to at least one consequence.

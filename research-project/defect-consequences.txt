@@ -1,0 +1,44 @@
+Generative AI tools used: ChatGPT (OpenAI), Gemini (Google), Claude (Anthropic). The same prompts were given to each tool, in order, in one conversation per tool, on 2026-12-01.
+Consequences of the defect categories identified by each tool (Task 1.2).
+
+== ChatGPT ==
+ID | Consequence | Description | Who is affected
+CQ1 | Extension Activation or Feature Failure | Users cannot access an extension or some of its functionality because activation, command registration, or contribution point defects prevent expected features from becoming available. | Users, developers
+CQ2 | VSCode or Extension Host Crashes | Unhandled exceptions, resource exhaustion, or runtime failures can terminate an extension host or destabilize the VSCode editor. | Users, developers, VSCode editor
+CQ3 | Data Loss or Corruption | Defects in state persistence, file operations, configuration management, or asynchronous processing can cause user data, workspace information, or generated files to be lost or corrupted. | Users, developers
+CQ4 | Degraded Performance and Responsiveness | Inefficient processing, memory leaks, excessive background tasks, or blocking operations can increase CPU and memory consumption and make VSCode slow or unresponsive. | Users, VSCode editor, developers
+CQ5 | Security and Privacy Exposure | Vulnerabilities such as command injection, insecure webview communication, or improper handling of credentials can expose sensitive information or allow unauthorized code execution. | Users, developers, organizations
+CQ6 | Incorrect or Unreliable Development Assistance | Defects in language servers, diagnostics, code completion, syntax analysis, or navigation can produce incorrect suggestions, misleading errors, and unreliable development results. | Users, developers
+CQ7 | Configuration and Environment Inconsistency | Incorrect settings handling and operating system compatibility problems can cause extensions to behave differently across machines, workspaces, and development environments. | Users, developers
+CQ8 | Compatibility and Upgrade Failures | API changes, dependency conflicts, or incompatible VSCode versions can prevent extensions from installing, activating, or functioning correctly after editor or extension updates. | Users, developers, VSCode editor
+CQ9 | User Interface Disruption | Webview rendering failures, broken views, missing menus, and unresponsive UI components can make extension functionality confusing, inaccessible, or unusable. | Users, developers
+CQ10 | Increased Development and Maintenance Costs | Defects that are difficult to reproduce, diagnose, test, or resolve increase debugging effort, maintenance overhead, support requests, and development time. | Developers, extension maintainers
+CQ11 | Workflow Interruption and Productivity Loss | Unexpected extension failures, incorrect command execution, and unavailable development tools interrupt coding workflows and force users to adopt manual workarounds. | Users, developers
+CQ12 | Editor Stability and Resource Contention | Poorly behaved extensions can monopolize extension host resources, generate excessive events, or interfere with other extensions, degrading the overall reliability and responsiveness of VSCode. | VSCode editor, users, developers
+
+== Gemini ==
+ID | Consequence | Description | Who is affected
+CQ1 | Extension Host Crashes | Unhandled exceptions, fatal async rejections, or broken native modules terminate the extension host process and disrupt active extensions. | Users, developers, and VSCode editor
+CQ2 | Degraded Editor Responsiveness | Main-thread blocking, heavy background scans, or unthrottled events cause typing lag, UI stutter, and slow editor startup. | Users and VSCode editor
+CQ3 | Memory & Resource Bloat | Unreleased disposables, zombie child processes, or growing state caches steadily increase RAM and CPU consumption during long sessions. | Users and VSCode editor
+CQ4 | Silent Feature Failure | Missing activation events, mismatched command IDs, or broken language server sync cause features to do nothing without clear feedback. | Users and developers
+CQ5 | Misleading Diagnostics & UX | Out-of-sync line offsets, stale error collections, or broken webviews display inaccurate warnings, broken panels, or confusing UI states. | Users
+CQ6 | Configuration & State Loss | Improper state scoping, unmigrated schemas, or ignored setting updates discard user preferences, workspace data, or secrets across sessions. | Users
+CQ7 | Security & Trust Exposure | Unsafe command execution, unvalidated paths, or missing workspace trust checks risk arbitrary code execution or sensitive data exposure. | Users and VSCode editor
+CQ8 | Cross-Environment Breakage | OS-specific path assumptions, missing binaries, or web/remote host mismatches cause extensions to fail on certain platforms or environments. | Users and developers
+CQ9 | Triage & Debugging Overhead | Noisy logs, non-deterministic race conditions, and unclear failure modes make reproduction, root-cause analysis, and issue triage slow and costly. | Developers
+CQ10 | Reputation & Ecosystem Erosion | Frequent bugs, poor reliability, or perceived editor instability undermine trust in individual extensions and the broader extension ecosystem. | Developers and VSCode editor
+
+== Claude ==
+ID | Consequence | Description | Who is affected
+CQ1 | Loss of functionality | A feature or the whole extension does not work. | Users
+CQ2 | Extension host crash or hang | The shared extension host stops responding or restarts, taking other extensions down with it. | Users, other extension developers
+CQ3 | Degraded editor performance | Slow start-up, typing lag, or high CPU and memory use. | Users, the VSCode editor
+CQ4 | Data loss or corruption | Source files, settings or unsaved work are overwritten, deleted or damaged. | Users, their teams
+CQ5 | Incorrect output | Wrong diagnostics, completions, formatting or refactoring results that the user may trust. | Users, downstream software
+CQ6 | Security exposure | Code execution, leaked secrets or tokens, or unauthorised access to files. | Users, their organisations
+CQ7 | Poor user experience | Confusing, noisy or misleading interface behaviour. | Users
+CQ8 | Installation or update failure | The extension cannot be installed, updated or loaded on some platforms or versions. | Users, extension developers
+CQ9 | Increased maintenance cost | Extra debugging, support and rework effort. | Extension developers
+CQ10 | Loss of trust and adoption | Poor ratings, uninstalls and reputational harm. | Extension developers, the marketplace
+CQ11 | Conflicts across the ecosystem | Other extensions or built-in features stop working correctly. | Users, other extension developers, the VSCode editor

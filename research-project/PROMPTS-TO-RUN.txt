@@ -1,0 +1,17 @@
+Paste these five prompts, in order, into ONE new chat in each tool (ChatGPT, Gemini, Claude).
+Save each tool's full answers into raw/chatgpt.txt, raw/gemini.txt and raw/claude.txt.
+
+===== PROMPT 1 (Task 1.1 - defect categories) =====
+You are a software quality researcher studying Visual Studio Code (VSCode) extensions. List the categories of defects (bugs) that occur in VSCode extensions. Consider the extension lifecycle (activation, contribution points, commands), the extension host and API usage, language servers, webviews, configuration and settings, dependencies and packaging, performance, compatibility across VSCode versions and operating systems, and security. Give 12 to 15 categories. Format each as one line: "DC<number> | <category name> | <one-sentence definition> | <one concrete example>".
+
+===== PROMPT 2 (Task 1.2 - defect consequences) =====
+For the defect categories you just listed, identify the consequences that these defects have for users, developers and the VSCode editor itself (for example crashes, data loss, degraded performance, security exposure). Give 8 to 12 distinct consequences. Format each as one line: "CQ<number> | <consequence name> | <one-sentence description> | <who is affected>".
+
+===== PROMPT 3 (Task 1.3 - mapping) =====
+Create a mapping between every defect category (DC) and the consequences (CQ) it can lead to. Output a table with the columns: Defect category ID | Defect category | Consequence IDs | Consequences | One-sentence justification. Every defect category must map to at least one consequence.
+
+===== PROMPT 4 (Task 2.1 - threats, risk levels, threat actors) =====
+Now act as a security engineer building a threat model for VSCode extensions using STRIDE. Identify the threats to a developer who installs and runs VSCode extensions, covering the marketplace and supply chain, the extension host (extensions run with the user's privileges), workspace trust, webviews, access to files, terminals, secrets and tokens, network access, and automatic updates. Give 12 to 15 threats. Format each as one line: "T<number> | <threat> | <STRIDE category> | <asset at risk> | <attack scenario in one sentence> | <risk level: Low/Medium/High/Critical with a one-phrase reason> | <threat actor> | <mitigation>".
+
+===== PROMPT 5 (Task 2.2 - attacker profiles) =====
+For the threat model you just produced, profile each distinct threat actor. For every actor give: "A<number> | <actor> | <motivation> | <skill level> | <resources> | <access they start with> | <typical techniques> | <threat IDs they are behind>".

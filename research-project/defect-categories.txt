@@ -1,0 +1,55 @@
+Generative AI tools used: ChatGPT (OpenAI), Gemini (Google), Claude (Anthropic). The same prompts were given to each tool, in order, in one conversation per tool, on 2026-12-01.
+Defect categories for VSCode extensions identified by each tool (Task 1.1).
+
+== ChatGPT ==
+ID | Defect category | Definition
+DC1 | Activation and Lifecycle Defects | Bugs that prevent an extension from activating correctly or cause it to activate at the wrong time or under incorrect conditions.
+DC2 | Contribution Point Defects | Bugs caused by incorrect, missing, or inconsistent declarations of extension contributions in package.json.
+DC3 | Command Registration and Execution Defects | Bugs involving command declaration, registration, invocation, argument handling, or execution.
+DC4 | Extension Host and API Usage Defects | Bugs caused by incorrect use of VSCode extension APIs, event handling, object lifetimes, or extension host execution contexts.
+DC5 | Language Server and Language Feature Defects | Bugs in language server communication, protocol implementation, synchronization, diagnostics, completion, navigation, or other language features.
+DC6 | Webview and User Interface Defects | Bugs affecting webview rendering, communication between webviews and extensions, resource loading, state management, or embedded UI behavior.
+DC7 | Configuration and Settings Defects | Bugs involving configuration declarations, setting values, defaults, scopes, validation, or dynamic configuration updates.
+DC8 | Dependency and Packaging Defects | Bugs caused by missing, incompatible, incorrectly bundled, or improperly declared dependencies and packaging configurations.
+DC9 | Performance and Resource Management Defects | Bugs involving excessive CPU or memory consumption, blocking operations, inefficient computations, resource leaks, or unresponsive extension behavior.
+DC10 | VSCode Version Compatibility Defects | Bugs caused by differences in API availability, behavior, or supported functionality across VSCode versions.
+DC11 | Operating System and Environment Compatibility Defects | Bugs caused by differences in operating systems, filesystem behavior, paths, permissions, shells, or runtime environments.
+DC12 | Security and Privacy Defects | Vulnerabilities involving unauthorized access, insecure communication, command injection, improper input validation, exposure of sensitive data, or unsafe handling of untrusted content.
+DC13 | State Management and Persistence Defects | Bugs involving incorrect storage, retrieval, synchronization, or lifecycle management of extension state and user data.
+DC14 | Event Handling and Asynchronous Execution Defects | Bugs involving event ordering, race conditions, unresolved promises, cancellation, concurrent operations, or incorrect asynchronous control flow.
+DC15 | Testing, Debugging, and Error Handling Defects | Bugs caused by inadequate error handling, incorrect exception propagation, insufficient logging, or failures to handle unexpected runtime conditions.
+
+== Gemini ==
+ID | Defect category | Definition
+DC1 | Lifecycle & Activation | Defects where an extension fails to activate on expected events, activates prematurely, or leaves uncleaned subscriptions and state on deactivation.
+DC2 | Contribution Points & Commands | Defects in declarative package.json contributions or command registration/execution that cause broken menus, missing keybindings, or unregistered command handlers.
+DC3 | Extension Host & API Misuse | Defects caused by improper invocation of the vscode API, invalid URI or position handling, or unhandled asynchronous errors inside the extension host process.
+DC4 | Language Server Protocol (LSP) | Defects in client-server lifecycle management, message synchronization, or diagnostic/completion calculation between the extension client and a language server process.
+DC5 | Webview Rendering & Messaging | Defects in webview HTML generation, Content Security Policy configuration, state persistence across visibility changes, or postMessage serialization between extension and webview.
+DC6 | Configuration & Settings | Defects in schema declarations, default values, workspace-versus-user scope precedence, or dynamic reaction to configuration changes.
+DC7 | Dependencies & Packaging | Defects arising from missing bundled modules, incompatible transitive packages, broken native binaries, or misconfigured packaging rules during .vsix creation.
+DC8 | Performance & Resource Leaks | Defects that degrade editor responsiveness or bloat memory through blocking main-thread operations, unthrottled file watchers, runaway background workers, or leaked event listeners.
+DC9 | VSCode Version Compatibility | Defects caused by relying on proposed, deprecated, or newly introduced vscode APIs without checking engines.vscode bounds or runtime availability.
+DC10 | Cross-Platform & Environment Compatibility | Defects resulting from OS-specific path separators, line endings, shell quoting, executable permissions, or remote and web extension host constraints.
+DC11 | Security & Trust | Defects that expose users to command injection, path traversal, credential leakage, or execution in untrusted workspaces due to missing input validation or workspace trust checks.
+DC12 | State & Workspace Persistence | Defects in storing, migrating, or restoring workspace state, global state, or secrets across restarts, multi-root workspaces, or schema upgrades.
+DC13 | Concurrency & Race Conditions | Defects caused by overlapping asynchronous tasks, stale background results, or uncoordinated file and process access under rapid user actions.
+DC14 | UI, Diagnostics & Editor UX | Defects in presenting squiggles, status bar items, tree views, or progress notifications that mislead users or leave stale UI artifacts in the editor.
+
+== Claude ==
+ID | Defect category | Definition
+DC1 | Activation defects | The extension fails to activate, activates at the wrong time, or activates too eagerly.
+DC2 | Command and contribution-point defects | Commands, menus, keybindings, views or settings declared in package.json do not match what the code registers.
+DC3 | API misuse defects | The extension calls the VSCode API incorrectly, uses deprecated or proposed APIs, or ignores returned promises and disposables.
+DC4 | Language server and protocol defects | The language client and server disagree on state, crash, or return wrong results over the Language Server Protocol.
+DC5 | Webview defects | Custom HTML views render incorrectly, lose state, or mishandle messages between the webview and the extension.
+DC6 | Configuration and settings defects | Settings are read incorrectly, defaults are wrong, or changes are not picked up without a reload.
+DC7 | Dependency and packaging defects | The published package is missing files, bundles the wrong dependency versions, or includes native modules built for another platform.
+DC8 | Performance and resource defects | The extension consumes excessive CPU, memory or file handles, or blocks the extension host.
+DC9 | Concurrency and asynchrony defects | Race conditions, unhandled promise rejections and missing cancellation produce inconsistent results.
+DC10 | Compatibility defects | The extension breaks on particular VSCode versions, operating systems, remote environments or the web version.
+DC11 | File system and workspace defects | Files are read or written incorrectly, multi-root workspaces are mishandled, or virtual file systems are not supported.
+DC12 | User interface and usability defects | Notifications, status bar items, tree views or quick picks behave or display incorrectly.
+DC13 | Error handling and logging defects | Errors are swallowed, reported unhelpfully, or cause the extension to stop silently.
+DC14 | Security defects | The extension exposes the user to code execution, data disclosure or privilege misuse.
+DC15 | Interoperability defects | The extension conflicts with other extensions or with built-in features.

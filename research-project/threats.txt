@@ -1,0 +1,54 @@
+Generative AI tools used: ChatGPT (OpenAI), Gemini (Google), Claude (Anthropic). The same prompts were given to each tool, in order, in one conversation per tool, on 2026-12-01.
+Threats to developers who install and run VSCode extensions, with risk levels, per tool (Task 2.1).
+
+== ChatGPT ==
+ID | Threat | STRIDE category | Risk level (reason)
+T1 | Malicious Extension Publication | Spoofing | Critical — Trusted identity can be abused to distribute malicious code.
+T2 | Compromised Extension Supply Chain | Tampering | Critical — A trusted software update can distribute malicious code at scale.
+T3 | Extension Publisher Impersonation | Spoofing | High — Users may mistake a malicious extension for a legitimate one.
+T4 | Privilege Abuse Through Extension Host | Elevation of Privilege | Critical — Extension execution inherits substantial user privileges.
+T5 | Workspace Trust Bypass | Elevation of Privilege | High — Opening an untrusted workspace may trigger malicious behavior.
+T6 | Webview Content Injection | Tampering | High — Untrusted web content can compromise extension functionality.
+T7 | Unauthorized File System Access | Information Disclosure | Critical — Sensitive local information can be exposed without user awareness.
+T8 | Terminal Command Execution Abuse | Elevation of Privilege | Critical — Arbitrary command execution can compromise the development environment.
+T9 | Credential and Token Theft | Information Disclosure | Critical — Stolen credentials can enable unauthorized access to development and production systems.
+T10 | Sensitive Data Exfiltration Through Network Access | Information Disclosure | Critical — Confidential development data can leave the organization without authorization.
+T11 | Extension Update Tampering | Tampering | Critical — Automatic updates can distribute malicious code to existing installations.
+T12 | Extension Activity Repudiation | Repudiation | Medium — Insufficient audit evidence makes incident investigation difficult.
+T13 | Extension Host Resource Exhaustion | Denial of Service | High — Resource exhaustion can interrupt development activities.
+T14 | Cross-Extension Data Exposure | Information Disclosure | High — Shared execution resources can expose sensitive extension data.
+T15 | Security Configuration and Trust Manipulation | Tampering | High — Weakened security controls can enable subsequent attacks.
+
+== Gemini ==
+ID | Threat | STRIDE category | Risk level (reason)
+T1 | Compromised Maintainer or CI Pipeline Publishing Trojanized Extension | Tampering | Critical — arbitrary code execution as developer
+T2 | Typosquatting or Impersonated Extension Publisher | Spoofing | High — deceptive installation of untrusted code
+T3 | Compromised Transitive Dependency or Native Binary | Tampering | High — silent code execution via dependencies
+T4 | Unsandboxed Extension Host Privilege Abuse | Elevation of Privilege | Critical — full user-level system access
+T5 | Workspace Trust Bypass via Untrusted Workspace Artifacts | Elevation of Privilege | High — circumvents restricted mode protections
+T6 | Cross-Site Scripting or Unsafe Message Handling in Webviews | Tampering | High — script execution inside editor UI
+T7 | Arbitrary File Read or Path Traversal Across Workspaces | Information Disclosure | High — unauthorized exposure of local files
+T8 | Command Injection via Integrated Terminal or Shell Tasks | Elevation of Privilege | Critical — arbitrary shell command execution
+T9 | Harvesting Secrets, Environment Variables, or Auth Tokens | Information Disclosure | Critical — credential theft and lateral movement
+T10 | Unauthorized Data Exfiltration or Localhost Exposure | Information Disclosure | High — data leakage and local service exposure
+T11 | Malicious or Hijacked Automatic Update Delivery | Tampering | High — automated push of malicious updates
+T12 | Extension Host Resource Exhaustion or Crash Loop | Denial of Service | Medium — degraded editor availability
+T13 | Insufficient Auditability of Extension Actions and Network Activity | Repudiation | Medium — limited forensic visibility
+
+== Claude ==
+ID | Threat | STRIDE category | Risk level (reason)
+T1 | Malicious extension published to the marketplace | Spoofing / Elevation of privilege | Critical: full code execution with no sandbox
+T2 | Typosquatting or impersonation of a popular extension | Spoofing | High: easy to mount and hard for users to notice
+T3 | Compromised publisher account pushes a malicious update | Tampering | Critical: reaches all existing users automatically
+T4 | Malicious or vulnerable third-party dependency | Tampering | High: indirect, widely shared and hard to audit
+T5 | Theft of secrets and tokens | Information disclosure | Critical: credentials unlock source code and cloud resources
+T6 | Source code and intellectual property exfiltration | Information disclosure | High: direct loss of proprietary code
+T7 | Malicious workspace triggers code execution | Elevation of privilege | High: only requires opening a repository
+T8 | Webview cross-site scripting | Tampering / Elevation of privilege | Medium: needs a vulnerable extension and crafted content
+T9 | Command injection through extension inputs | Elevation of privilege | High: results in arbitrary command execution
+T10 | Excessive telemetry or covert data collection | Information disclosure | Medium: privacy harm without direct compromise
+T11 | Tampering with other extensions or editor settings | Tampering | Medium: requires an already installed malicious extension
+T12 | Abuse of the integrated terminal and tasks | Elevation of privilege | High: inherits the terminal's access
+T13 | Resource exhaustion or cryptomining | Denial of service | Low: visible and recoverable by uninstalling
+T14 | Lack of audit trail for extension actions | Repudiation | Medium: hinders incident response more than it causes harm
+T15 | Insider adds a backdoor to an internal extension | Tampering | High: trusted distribution channel and wide reach
